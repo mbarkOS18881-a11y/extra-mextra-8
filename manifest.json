@@ -1,0 +1,24 @@
+{
+    "name": "Extra Mextra 8",
+    "short_name": "Extra Mextra 8",
+    "description": "a world of original stories",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#2b2a2a",
+    "theme_color": "#2b2a2a",
+    "icons": [
+        {
+            "src": "EM8.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "EM8.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

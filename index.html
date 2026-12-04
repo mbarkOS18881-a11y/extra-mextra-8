@@ -4,252 +4,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EXTRA MEXTRA 8</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: rgb(43, 42, 42);
-            color: #ffffff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            font-family: system-ui, sans-serif;
-            padding: 24px 24px 40px 64px;
-        }
-
-        .posters-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-start;
-            align-items: flex-start;
-            gap: 20px;
-        }
-
-        .movie-card {
-            width: 145px;
-            aspect-ratio: 2 / 3;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 3px solid #c01e1e;
-            background-color: #1f1f1f;
-            cursor: pointer;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-
-        .movie-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .movie-card:hover {
-            transform: scale(1.08);
-            z-index: 3;
-            border-color: #ef4444;
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
-        }
-
-        .posters-row.hidden {
-            display: none;
-        }
-
-        .movie-details {
-            display: none;
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100vh;
-            background-color: rgb(43, 42, 42);
-            overflow-y: auto;
-            z-index: 10;
-        }
-
-        .movie-details.active {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .hero-banner {
-            position: relative;
-            width: 100%;
-            height: 55vh;
-            overflow: hidden;
-        }
-
-        .hero-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            display: block;
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
-            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
-        }
-
-        .episodes-section {
-            padding: 0 32px 0 64px;
-            margin-top: -40px;
-            position: relative;
-            z-index: 2;
-            text-align: left;
-        }
-
-        .episodes-title {
-            color: #ffffff;
-            font-size: 35px;
-            font-weight: 700;
-            margin-bottom: 14px;
-            letter-spacing: 0.5px;
-        }
-
-        .episodes-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .ep-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
-            backdrop-filter: blur(14px) saturate(180%);
-            -webkit-backdrop-filter: blur(14px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .ep-box:hover {
-            transform: translateY(-2px) scale(1.05);
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.45), rgba(255, 255, 255, 0.1));
-            border-color: rgba(255, 255, 255, 0.55);
-        }
-
-        .about-section {
-            padding: 24px 32px 24px 64px;
-            margin-top: auto;
-            text-align: left;
-        }
-
-        .about-title {
-            color: #ffffff;
-            font-size: 25px;
-            font-weight: 600;
-        }
-
-        .episode-reader {
-            display: none;
-            padding: 40px 32px 60px 64px;
-            max-width: 900px;
-            margin: 0 auto;
-            color: #ffffff;
-            font-size: 18px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            text-align: right;
-        }
-
-        .episode-reader.active {
-            display: block;
-        }
-
-        .circle-btn {
-            position: fixed;
-            top: 16px;
-            left: 10px;
-            z-index: 999;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(216, 205, 205, 0.35), rgba(255, 255, 255, 0.08));
-            backdrop-filter: blur(14px) saturate(180%);
-            -webkit-backdrop-filter: blur(14px) saturate(180%);
-            border: 1px solid rgba(92, 86, 86, 0.35);
-            box-shadow: 0 4px 12px rgba(185, 173, 173, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.65), inset 0 -1px 2px rgba(0, 0, 0, 0.25);
-            cursor: pointer;
-            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .circle-btn.active {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.65), rgba(185, 28, 28, 0.25));
-            border-color: rgba(255, 160, 160, 0.5);
-            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.7);
-            transform: scale(0.86);
-        }
-
-        .side-panel {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 135px;
-            padding: 60px 8px 20px;
-            height: 100vh;
-            background: rgba(34, 31, 31, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-right: 1px solid rgba(255, 255, 255, 0.12);
-            transform: translateX(-100%);
-            transition: transform 0.3s ease;
-            z-index: 990;
-            border-top-right-radius: 20px;
-            border-bottom-right-radius: 20px;
-        }
-
-        .side-panel.open {
-            transform: translateX(0);
-        }
-
-        .slide-nav {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nav-btn {
-            width: 75%;
-            max-width: 90%;
-            height: 30px;
-            overflow: hidden;
-            padding: 6px 13px;
-            background: linear-gradient(135deg, rgba(10, 3, 3, 0.18), rgba(255, 255, 255, 0.04));
-            backdrop-filter: blur(14px) saturate(180%);
-            -webkit-backdrop-filter: blur(14px) saturate(180%);
-            color: #c01e1e;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            text-align: center;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.45), inset 0 -1px 1.5px rgba(0, 0, 0, 0.25);
-            transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-        }
-
-        .nav-btn:hover {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
-            border-color: rgba(255, 255, 255, 0.42);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.65);
-            transform: translateY(-1px) scale(1.03);
-        }
-    </style>
+    <title>Extra Mextra 8</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#2b2a2a" />
+    <link rel="icon" type="image/png" href="EM8.png" />
+    <link rel="apple-touch-icon" href="EM8.png" />
+    <link rel="stylesheet" href="EM.css" />
 </head>
 
 <body>
@@ -287,6 +47,21 @@
 
     <section id="episode1Reader" class="episode-reader"></section>
 
+    <section id="originalsView" class="originals-view" aria-label="Originals">
+        <div class="originals-box">
+            <h1 class="originals-heading">
+                EXTRA MEXTRA
+                <span>Universe</span>
+            </h1>
+            <p class="originals-text">
+                A world of originals stories and works and expends and with updates you will see new stories new worlds
+                and new features
+            </p>
+        </div>
+    </section>
+
+    <section id="shortsView" class="shorts-view" aria-label="Shorts"></section>
+
     <button type="button" id="toggleBtn" class="circle-btn" aria-label="فتح اللوحة"></button>
 
     <aside id="sidePanel" class="side-panel">
@@ -297,60 +72,7 @@
         </nav>
     </aside>
 
-    <script>
-        const btn = document.getElementById("toggleBtn");
-        const panel = document.getElementById("sidePanel");
-        const postersRow = document.querySelector(".posters-row");
-        const stuckCard = document.getElementById("stuckCard");
-        const stuckDetails = document.getElementById("stuckDetails");
-        const ep1Btn = document.getElementById("ep1Btn");
-        const episode1Reader = document.getElementById("episode1Reader");
-
-        btn.addEventListener("click", () => {
-            btn.classList.toggle("active");
-            panel.classList.toggle("open");
-        });
-
-        document.querySelectorAll(".nav-btn").forEach((navBtn) => {
-            navBtn.addEventListener("click", () => {
-                const target = navBtn.dataset.target;
-                if (target) window.location.href = target;
-            });
-        });
-
-        document.querySelectorAll(".movie-card").forEach((card) => {
-            card.addEventListener("click", () => {
-                postersRow.classList.add("hidden");
-                if (card === stuckCard) {
-                    stuckDetails.classList.add("active");
-                }
-            });
-        });
-
-        ep1Btn.addEventListener("click", async () => {
-            postersRow.classList.add("hidden");
-            stuckDetails.classList.remove("active");
-            episode1Reader.classList.add("active");
-            episode1Reader.textContent = "Loading episode 1 content...";
-            try {
-                const response = await fetch("stuckonislandepisod1.txt");
-                if (!response.ok) throw new Error("sorry somthing wrong");
-                const text = await response.text();
-                episode1Reader.textContent = text;
-            } catch (error) {
-                episode1Reader.textContent = "sorry somthing wrong";
-            }
-        });
-
-        document.querySelectorAll(".movie-card img").forEach((img) => {
-            img.addEventListener("error", function () {
-                if (this.dataset.fallback && !this.dataset.tried) {
-                    this.dataset.tried = "true";
-                    this.src = this.dataset.fallback;
-                }
-            });
-        });
-    </script>
+    <script src="EM.js"></script>
 </body>
 
 </html>
